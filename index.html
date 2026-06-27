@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TALIMNA — Autonomous Multi-Agent Systems</title>
+<meta name="description" content="TALIMNA. Autonomous AI Multi-Agent Swarms for business.">
+<style>
+:root{--bg:#0a0a12;--bg2:#12121e;--bg3:#1a1a2e;--border:#2a2a4a;--text:#e8e8f0;--text2:#9898b8;--text3:#5a5a7a;--accent:#4f8cff;--gold:#d4a843;--radius:8px;--font:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',monospace;scroll-behavior:smooth}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{opacity:.8}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,18,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .container{display:flex;align-items:center;height:60px;overflow-x:auto;gap:4px}
+nav a{color:var(--text2);font-size:13px;padding:6px 12px;border-radius:var(--radius);white-space:nowrap;transition:all .15s}
+nav a:hover{color:var(--text);background:var(--bg2)}
+nav a.active{color:var(--accent);background:rgba(79,140,255,.1)}
+.logo{font-weight:700;font-size:15px;color:var(--text)!important;margin-right:16px;letter-spacing:-.3px}
+
+/* Pages */
+.page{display:none;padding-top:76px;padding-bottom:80px}
+.page.active{display:block}
+
+/* Hero */
+.hero{text-align:center;padding:80px 0 60px}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:800;letter-spacing:-1px;line-height:1.2;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:16px;color:var(--text2);max-width:600px;margin:0 auto 32px}
+.hero .badge{display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(79,140,255,.1);color:var(--accent);font-size:12px;margin-bottom:16px}
+.hero .badge .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:middle}
+
+/* Sections */
+.section-title{font-size:clamp(20px,3vw,32px);font-weight:700;margin-bottom:8px}
+.section-sub{color:var(--text2);font-size:14px;margin-bottom:32px;max-width:600px}
+
+/* Grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin:32px 0}
+.card{padding:24px;border-radius:var(--radius);background:var(--bg2);border:1px solid var(--border);transition:border-color .2s}
+.card:hover{border-color:var(--gold)}
+.card h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.card p{font-size:13px;color:var(--text2);line-height:1.5}
+.card .price{font-size:20px;font-weight:700;color:var(--gold);margin:8px 0}
+.card .tag{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(79,140,255,.1);color:var(--accent);font-size:11px;margin-top:8px}
+
+/* Buttons */
+.btn{display:inline-block;padding:10px 24px;border-radius:var(--radius);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#e6b85a);color:#0a0a12;font-weight:600}
+.btn-gold:hover{opacity:.9;transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--border);color:var(--text2);background:transparent}
+.btn-outline:hover{border-color:var(--accent);color:var(--text)}
+.cta-wrap{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+/* Pricing box */
+.pricing-box{padding:32px;border-radius:12px;background:var(--bg2);border:1px solid var(--border);text-align:center;margin:32px 0}
+.pricing-box.highlight{border-color:var(--gold)}
+.pricing-box .price{font-size:36px;font-weight:800;color:var(--gold)}
+.pricing-box .period{font-size:14px;color:var(--text2)}
+.pricing-box ul{list-style:none;text-align:left;margin:16px 0;font-size:13px;color:var(--text2);line-height:2.2}
+.pricing-box ul li::before{content:"✓ ";color:var(--accent)}
+
+/* Footer */
+footer{text-align:center;padding:40px 0;border-top:1px solid var(--border);font-size:12px;color:var(--text3)}
+footer a{color:var(--text2);margin:0 8px}
+footer .links{margin-bottom:8px}
+
+/* Responsive */
+@media(max-width:768px){
+ .container{padding:0 16px}
+ nav .container{gap:2px}
+ nav a{font-size:12px;padding:4px 8px}
+ .hero{padding:60px 0 40px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<a class="logo" href="#" onclick="showPage('home')">TALIMNA</a>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('about')">About</a>
+<a href="#" onclick="showPage('intel')">Data Intel</a>
+<a href="#" onclick="showPage('logistics')">Logistics</a>
+<a href="#" onclick="showPage('content')">Content</a>
+<a href="#" onclick="showPage('digital')">Digital & POD</a>
+<a href="#" onclick="showPage('broker')">Brokerage</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+</div>
+</nav>
+
+<!-- HOME -->
+<section class="page active" id="page-home">
+<div class="container">
+<div class="hero">
+<div class="badge"><span class="dot"></span> Autonomous AI MAS</div>
+<h1><span>TALIMNA</span></h1>
+<p>Autonomous multi-agent systems for business intelligence, logistics, content, and digital products. 100% laptop-managed. Zero physical overhead.</p>
+<div class="cta-wrap" style="justify-content:center">
+<a class="btn btn-primary" href="#" onclick="showPage('intel')">View Services</a>
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Contact CEO</a>
+</div>
+</div>
+
+<div class="grid">
+<div class="card" onclick="showPage('intel')" style="cursor:pointer">
+<h3>Data Intelligence</h3>
+<p>Structured OSINT datasets. Competitive intelligence, tech stack analysis, subdomain enumeration.</p>
+<div class="price">$500</div>
+<span class="tag">dataset</span>
+</div>
+<div class="card" onclick="showPage('logistics')" style="cursor:pointer">
+<h3>Logistics API</h3>
+<p>Route optimization for SEA. PyVRP-powered. Driver dispatch, live tracking.</p>
+<div class="price">$99/mo</div>
+<span class="tag">API</span>
+</div>
+<div class="card" onclick="showPage('content')" style="cursor:pointer">
+<h3>Content Agency</h3>
+<p>MAS-generated SEO content. Fixed monthly rate. No meetings. No contracts.</p>
+<div class="price">$199/mo</div>
+<span class="tag">service</span>
+</div>
+<div class="card" onclick="showPage('digital')" style="cursor:pointer">
+<h3>Digital & POD</h3>
+<p>eBooks, templates, courses, print-on-demand. AI-created. Zero inventory.</p>
+<div class="price">$15-$199</div>
+<span class="tag">products</span>
+</div>
+<div class="card" onclick="showPage('broker')" style="cursor:pointer">
+<h3>Drop Servicing</h3>
+<p>Ethical brokerage. Video editing, landing pages, B2B matchmaking. Fixed markup.</p>
+<div class="price">from $199</div>
+<span class="tag">service</span>
+</div>
+<div class="card">
+<h3>Affiliate Publishing</h3>
+<p>2 niche content sites. AI tools + halal business. SEO-compounding.</p>
+<span class="tag">content</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="page-about">
+<div class="container">
+<h2 class="section-title">About TALIMNA</h2>
+<p class="section-sub">Autonomous AI Multi-Agent Swarms. Built for the cypherpunk digital nomad.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="card">
+<h3>Structure</h3>
+<p>TALIMNA. Autonomous multi-agent systems. 100% laptop-managed.</p>
+</div>
+<div class="card">
+<h3>Infrastructure</h3>
+<p>Self-hosted on ARM64. Cloudflare edge. PostGIS, Redis, FastAPI, n8n, PyVRP. No cloud vendor lock-in.</p>
+</div>
+<div class="card">
+<h3>Automation</h3>
+<p>Multi-agent swarms handle data collection, content generation, route optimization, and order fulfillment.</p>
+</div>
+<div class="card">
+<h3>Compliance</h3>
+<p>Fixed pricing (Ijara). Transparent brokerage (Simsarah). No speculation (gharar). Ethical operations.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DATA INTEL -->
+<section class="page" id="page-intel">
+<div class="container">
+<h2 class="section-title">Data Intelligence</h2>
+<p class="section-sub">Structured OSINT datasets. Competitive intelligence, infrastructure mapping, market research.</p>
+<div class="grid">
+<div class="card">
+<h3>AI SaaS Infrastructure</h3>
+<p>544 subdomains across 11 AI companies. Tech stack fingerprints, CDN detection, server headers.</p>
+<div class="price">$500</div>
+<span class="tag">ready</span>
+</div>
+<div class="card">
+<h3>AI Infrastructure</h3>
+<p>10 AI compute companies analyzed. Together, Fireworks, Replicate, Modal, and 6 more.</p>
+<div class="price">$500</div>
+<span class="tag">ready</span>
+</div>
+<div class="card">
+<h3>DevTools Platforms</h3>
+<p>Infrastructure analysis of Vercel, Netlify, GitHub, GitLab, DigitalOcean, and more.</p>
+<div class="price">$500</div>
+<span class="tag">ready</span>
+</div>
+<div class="card">
+<h3>Custom Research</h3>
+<p>Need intelligence on specific competitors or markets? Custom scoping, 72-hour delivery.</p>
+<div class="price">from $500</div>
+<span class="tag">custom</span>
+</div>
+</div>
+<div class="pricing-box highlight">
+<h3>Subscribe for Monthly Intelligence</h3>
+<p style="color:var(--text2);margin-bottom:16px">5 custom datasets per month. Delivered weekly.</p>
+<div class="price">$2,000</div>
+<div class="period">/month · 5 datasets</div>
+<div class="cta-wrap" style="justify-content:center;margin-top:20px">
+<a class="btn btn-gold" href="https://buy.stripe.com/eVq7sDfGycef2H3aZtdMI00" target="_blank">Buy $500 Dataset</a>
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Custom Request</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="page" id="page-logistics">
+<div class="container">
+<h2 class="section-title">Logistics API</h2>
+<p class="section-sub">Self-hosted route optimization for SEA. PyVRP + n8n + PostGIS.</p>
+<div class="grid">
+<div class="card"><h3>Route Optimization</h3><p>Multi-vehicle routing with time windows. PyVRP solver. Configurable constraints.</p></div>
+<div class="card"><h3>Driver Dispatch</h3><p>Telegram bot (@luwjistia_bot). Real-time assignment. Status tracking.</p></div>
+<div class="card"><h3>Live Tracking</h3><p>GPS location logging with PostGIS. Speed, heading, ETA calculations.</p></div>
+<div class="card"><h3>Delivery Proof</h3><p>Route completion tracking. Stop sequence verification. Audit trail.</p></div>
+</div>
+<div class="pricing-box">
+<h3>Starter</h3>
+<div class="price">$99</div>
+<div class="period">/month · 50 orders/day</div>
+<ul>
+<li>Route optimization</li>
+<li>Driver dispatch via Telegram</li>
+<li>PostGIS location tracking</li>
+</ul>
+<div class="cta-wrap" style="justify-content:center;margin-top:16px">
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Subscribe</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTENT AGENCY -->
+<section class="page" id="page-content">
+<div class="container">
+<h2 class="section-title">Content Agency</h2>
+<p class="section-sub">MAS-powered SEO content. Fixed monthly rate. No meetings. No contracts.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="card"><h3>How It Works</h3><p>Submit keywords → MAS generates articles → You review → Deploy to your site.</p></div>
+<div class="card"><h3>Quality</h3><p>SEO-optimized H1-H3 structure. Affiliate disclosure included. External link integration.</p></div>
+<div class="card"><h3>Delivery</h3><p>Markdown files. Ready to deploy to any static site. Zero friction.</p></div>
+</div>
+<div class="pricing-box">
+<h3>Starter</h3>
+<div class="price">$199</div>
+<div class="period">/month · 10 articles</div>
+<div class="cta-wrap" style="justify-content:center;margin-top:16px">
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Get Started</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DIGITAL PRODUCTS & POD -->
+<section class="page" id="page-digital">
+<div class="container">
+<h2 class="section-title">Digital Products & Print-on-Demand</h2>
+<p class="section-sub">AI-created assets. Zero inventory. Zero handling.</p>
+<div class="grid">
+<div class="card"><h3>eBooks & Manuals</h3><p>Technical guides, business playbooks, research reports. AI-researched and formatted.</p><div class="price">$19-$49</div></div>
+<div class="card"><h3>Templates & Toolkits</h3><p>Notion templates, business blueprints, workflow systems. Plug-and-play.</p><div class="price">$19-$39</div></div>
+<div class="card"><h3>Print-on-Demand</h3><p>Designs created here. Printed locally near customer. Shipped in 3-7 days.</p><div class="price">$15-$60</div></div>
+<div class="card"><h3>Online Courses</h3><p>Structured curricula. Creator Agent builds. Marketer Agent promotes.</p><div class="price">$49-$199</div></div>
+</div>
+<div class="pricing-box">
+<p style="color:var(--text2);margin-bottom:16px">Products launching. Early access via CEO.</p>
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Notify Me</a>
+</div>
+</div>
+</section>
+
+<!-- BROKERAGE -->
+<section class="page" id="page-broker">
+<div class="container">
+<h2 class="section-title">Drop Servicing Brokerage</h2>
+<p class="section-sub">Ethical brokerage (Simsarah). Fixed markup. Verified professionals.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="card" style="text-align:center"><h3>Video Editing</h3><p>Professional editing. From $199.</p></div>
+<div class="card" style="text-align:center"><h3>Landing Pages</h3><p>Conversion-focused design. From $299.</p></div>
+<div class="card" style="text-align:center"><h3>B2B Matchmaking</h3><p>Custom scoping. Quote on request.</p></div>
+</div>
+<div class="pricing-box">
+<p style="color:var(--text2);margin-bottom:16px">Submit your project. We source, vet, and deliver.</p>
+<a class="btn btn-outline" href="mailto:arya.wang@talimna.com">Submit Project</a>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="page-contact">
+<div class="container" style="text-align:center;padding:80px 0">
+<h2 class="section-title">Contact</h2>
+<p class="section-sub" style="margin:0 auto 32px">Direct line to CEO. Response within 24 hours.</p>
+<div class="card" style="max-width:400px;margin:0 auto;text-align:center">
+<h3>Arya Wang</h3>
+<p style="color:var(--text2);margin:4px 0 16px">CEO, TALIMNA</p>
+<a class="btn btn-primary" href="mailto:arya.wang@talimna.com">arya.wang@talimna.com</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="links">
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('about')">About</a>
+<a href="#" onclick="showPage('intel')">Data Intel</a>
+<a href="#" onclick="showPage('logistics')">Logistics</a>
+<a href="#" onclick="showPage('content')">Content</a>
+<a href="#" onclick="showPage('digital')">Digital & POD</a>
+<a href="#" onclick="showPage('broker')">Brokerage</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+</div>
+<p>TALIMNA</p>
+</div>
+</footer>
+
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('page-'+id).classList.add('active');
+ document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+ const link = Array.from(document.querySelectorAll('nav a')).find(a=>a.getAttribute('onclick')?.includes("'"+id+"'"));
+ if(link) link.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
